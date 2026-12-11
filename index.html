@@ -1,123 +1,1074 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sofia Nur Ahda — Portfolio</title>
-  <meta name="description" content="Portfolio of Sofia Nur Ahda — data, research and information systems." />
-  <meta property="og:title" content="Sofia Nur Ahda — Portfolio" />
-  <meta property="og:image" content="images/profile.jpg" />
-  <meta name="theme-color" content="#fbeff1" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+  <title>Sofia Nur Ahda — Data Analyst & AI Researcher</title>
+  <meta name="description" content="Portfolio of Sofia Nur Ahda — Information Systems graduate (GPA 3.73), Data Analyst & AI Researcher with internship experience at BPS-Statistics Indonesia, PT PLN (Persero), Bank Indonesia and HAFECS." />
+  <meta name="author" content="Sofia Nur Ahda" />
+  <meta property="og:title" content="Sofia Nur Ahda — Data Analyst & AI Researcher" />
+  <meta property="og:description" content="Information Systems graduate turning raw data into validated, publication-ready insight. Research in deep learning, explainable AI and predictive modelling." />
+  <meta property="og:type" content="website" />
+  <!-- ASSET: put a 1200×630 preview image at assets/og-cover.jpg for link previews -->
+  <meta property="og:image" content="assets/og-cover.jpg" />
+  <meta name="theme-color" content="#FBF7F2" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23C2577A'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%23FBF7F2'>S</text></svg>" />
+
+  <!-- Fonts: Instrument Serif (editorial headings) + Plus Jakarta Sans (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <!-- The page is built automatically from content.js — edit that file, not this one. -->
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <header class="nav">
-    <a href="#home" class="logo" data-fill="nickname"></a>
-    <nav id="menu">
-      <a href="#about">About</a>
-      <a href="#journey">Journey</a>
-      <a href="#projects">Projects</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact" class="pill-link">Say hi ♡</a>
-    </nav>
-    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            cream: { 50: '#FFFDFA', 100: '#FBF7F2', 200: '#F4ECE2', 300: '#E9DCCB' },
+            blush: { 50: '#FDF4F6', 100: '#F9E4EA', 200: '#F3CBD7', 300: '#E8A5B9', 400: '#D97F9B', 500: '#C2577A', 600: '#A23F62', 700: '#7F2F4B' },
+            ink:   { 50: '#F6F3F4', 300: '#A79CA1', 400: '#7D7176', 500: '#5B5055', 700: '#352B30', 800: '#241C20', 900: '#17121A' },
+          },
+          boxShadow: {
+            soft: '0 1px 2px rgba(36,28,32,.04), 0 8px 24px -12px rgba(36,28,32,.12)',
+            lift: '0 2px 4px rgba(36,28,32,.05), 0 24px 48px -20px rgba(162,63,98,.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"); }
+    html { -webkit-tap-highlight-color: transparent; }
+    body { background-image: var(--grain); }
+    ::selection { background: #F3CBD7; color: #241C20; }
+
+    /* Reveal-on-scroll */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } * { scroll-behavior: auto !important; } }
+
+    /* Nav active link underline */
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+    .nav-link.active { color: #A23F62; }
+    .dark .nav-link.active { color: #E8A5B9; }
+    .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+
+    /* Modal */
+    .modal { visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility 0s linear .25s; }
+    .modal.open { visibility: visible; opacity: 1; transition: opacity .25s ease; }
+    .modal .modal-panel { transform: translateY(16px) scale(.985); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+    .modal.open .modal-panel { transform: none; }
+    .modal-scroll::-webkit-scrollbar { width: 8px; }
+    .modal-scroll::-webkit-scrollbar-thumb { background: #E8A5B9; border-radius: 8px; }
+
+    /* Placeholder image pattern (used until a real photo exists) */
+    .ph { background:
+        radial-gradient(circle at 20% 15%, rgba(232,165,185,.45), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(233,220,203,.9), transparent 50%),
+        repeating-linear-gradient(135deg, rgba(162,63,98,.05) 0 1px, transparent 1px 12px),
+        #FBF3EE; }
+    .dark .ph { background:
+        radial-gradient(circle at 20% 15%, rgba(194,87,122,.28), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(127,47,75,.25), transparent 50%),
+        repeating-linear-gradient(135deg, rgba(232,165,185,.06) 0 1px, transparent 1px 12px),
+        #221A20; }
+
+    .marquee { animation: marquee 38s linear infinite; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+    .filter-btn[aria-pressed="true"] { background: #241C20; color: #FBF7F2; border-color: #241C20; }
+    .dark .filter-btn[aria-pressed="true"] { background: #F3CBD7; color: #17121A; border-color: #F3CBD7; }
+  </style>
+</head>
+
+<body class="bg-cream-100 text-ink-800 font-sans antialiased dark:bg-ink-900 dark:text-cream-200 transition-colors duration-300">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-blush-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">Skip to content</a>
+
+  <!-- =========================================================
+       NAVIGATION (sticky glassmorphism)
+  ========================================================== -->
+  <header id="top-nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <nav class="mt-3 flex items-center justify-between rounded-2xl border border-white/60 bg-cream-50/70 px-4 py-2.5 shadow-soft backdrop-blur-xl dark:border-white/10 dark:bg-ink-800/60" aria-label="Primary">
+        <a href="#home" class="flex items-center gap-2.5 group" aria-label="Sofia Nur Ahda — home">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-blush-500 font-serif text-xl text-cream-100 shadow-sm transition-transform group-hover:rotate-[-6deg]">S</span>
+          <span class="leading-tight">
+            <span class="block font-semibold tracking-tight">Sofia Nur Ahda</span>
+            <span class="block font-mono text-[10px] uppercase tracking-[.18em] text-ink-400 dark:text-ink-300">Data · AI · IS</span>
+          </span>
+        </a>
+
+        <ul class="hidden lg:flex items-center text-sm font-medium text-ink-500 dark:text-ink-300">
+          <li><a class="nav-link px-3 py-2 hover:text-ink-800 dark:hover:text-cream-100" href="#about">About</a></li>
+          <li><a class="nav-link px-3 py-2 hover:text-ink-800 dark:hover:text-cream-100" href="#experience">Experience</a></li>
+          <li><a class="nav-link px-3 py-2 hover:text-ink-800 dark:hover:text-cream-100" href="#research">Research</a></li>
+          <li><a class="nav-link px-3 py-2 hover:text-ink-800 dark:hover:text-cream-100" href="#projects">Projects</a></li>
+          <li><a class="nav-link px-3 py-2 hover:text-ink-800 dark:hover:text-cream-100" href="#skills">Skills</a></li>
+          <li><a class="nav-link px-3 py-2 hover:text-ink-800 dark:hover:text-cream-100" href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="flex items-center gap-1.5">
+          <button id="theme-toggle" type="button" class="grid h-9 w-9 place-items-center rounded-xl text-ink-500 hover:bg-blush-100 hover:text-blush-600 dark:text-ink-300 dark:hover:bg-white/10 dark:hover:text-blush-200 transition" aria-label="Toggle dark mode">
+            <i data-lucide="moon" class="h-[18px] w-[18px] dark:hidden"></i>
+            <i data-lucide="sun" class="hidden h-[18px] w-[18px] dark:block"></i>
+          </button>
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-ink-800 px-3.5 py-2 text-sm font-semibold text-cream-100 hover:bg-blush-600 transition dark:bg-blush-200 dark:text-ink-900 dark:hover:bg-blush-300">
+            Let's talk <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+          </a>
+          <button id="menu-toggle" type="button" class="lg:hidden grid h-9 w-9 place-items-center rounded-xl text-ink-700 hover:bg-blush-100 dark:text-cream-200 dark:hover:bg-white/10" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <i data-lucide="menu" class="h-5 w-5"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden lg:hidden mt-2 rounded-2xl border border-white/60 bg-cream-50/95 p-2 shadow-lift backdrop-blur-xl dark:border-white/10 dark:bg-ink-800/95">
+        <ul class="grid gap-0.5 text-[15px] font-medium">
+          <li><a class="mobile-link flex items-center justify-between rounded-xl px-4 py-3 hover:bg-blush-50 dark:hover:bg-white/5" href="#about">About <i data-lucide="chevron-right" class="h-4 w-4 text-ink-300"></i></a></li>
+          <li><a class="mobile-link flex items-center justify-between rounded-xl px-4 py-3 hover:bg-blush-50 dark:hover:bg-white/5" href="#experience">Experience <i data-lucide="chevron-right" class="h-4 w-4 text-ink-300"></i></a></li>
+          <li><a class="mobile-link flex items-center justify-between rounded-xl px-4 py-3 hover:bg-blush-50 dark:hover:bg-white/5" href="#research">Research <i data-lucide="chevron-right" class="h-4 w-4 text-ink-300"></i></a></li>
+          <li><a class="mobile-link flex items-center justify-between rounded-xl px-4 py-3 hover:bg-blush-50 dark:hover:bg-white/5" href="#projects">Projects <i data-lucide="chevron-right" class="h-4 w-4 text-ink-300"></i></a></li>
+          <li><a class="mobile-link flex items-center justify-between rounded-xl px-4 py-3 hover:bg-blush-50 dark:hover:bg-white/5" href="#skills">Skills <i data-lucide="chevron-right" class="h-4 w-4 text-ink-300"></i></a></li>
+          <li><a class="mobile-link flex items-center justify-between rounded-xl px-4 py-3 hover:bg-blush-50 dark:hover:bg-white/5" href="#contact">Contact <i data-lucide="chevron-right" class="h-4 w-4 text-ink-300"></i></a></li>
+        </ul>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section id="home" class="hero">
-      <div class="hero-copy">
-        <span class="status" id="status"></span>
-        <p class="hello">Hello, I'm</p>
-        <h1 data-fill="name"></h1>
-        <p class="rotator">a <span id="role"></span><span class="caret">|</span></p>
-        <p class="intro" data-fill="intro"></p>
-        <div class="btns" id="heroBtns">
-          <a href="#projects" class="btn btn-rose">Explore my work</a>
+  <main id="main">
+
+    <!-- =========================================================
+         1. HERO
+    ========================================================== -->
+    <section id="home" class="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+      <!-- soft decorative blobs -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-40 -right-32 h-[520px] w-[520px] rounded-full bg-blush-200/50 blur-3xl dark:bg-blush-700/20"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute top-60 -left-40 h-[420px] w-[420px] rounded-full bg-cream-300/60 blur-3xl dark:bg-blush-700/15"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.25fr_.9fr]">
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 rounded-full border border-blush-200 bg-cream-50/80 px-3.5 py-1.5 text-xs font-medium text-ink-500 shadow-sm dark:border-white/10 dark:bg-white/5 dark:text-ink-300">
+            <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-blush-400 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-blush-500"></span></span>
+            <i data-lucide="map-pin" class="h-3.5 w-3.5 text-blush-500"></i>
+            Banjarmasin, South Kalimantan, Indonesia
+          </span>
+
+          <h1 class="mt-6 font-serif text-[3.4rem] leading-[0.95] tracking-tight sm:text-7xl lg:text-[5.6rem]">
+            Sofia Nur <em class="italic text-blush-500 dark:text-blush-300">Ahda</em>
+          </h1>
+
+          <p class="mt-6 max-w-xl text-lg font-medium text-ink-700 dark:text-cream-200 sm:text-xl">
+            Data Analyst &amp; AI Researcher
+            <span class="mx-1.5 text-blush-300">|</span>
+            <span class="text-ink-500 dark:text-ink-300">Information Systems Fresh Graduate</span>
+          </p>
+          <p class="mt-4 max-w-xl leading-relaxed text-ink-500 dark:text-ink-300">
+            I turn raw survey, economic and operational data into validated tables, clear reports and working systems, with research in deep learning, explainable AI and predictive modelling.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#experience" class="group inline-flex items-center gap-2 rounded-xl bg-blush-500 px-5 py-3 text-sm font-semibold text-white shadow-lift hover:bg-blush-600 transition">
+              <i data-lucide="briefcase" class="h-4 w-4"></i> Explore Experience
+              <i data-lucide="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5"></i>
+            </a>
+            <a href="#research" class="inline-flex items-center gap-2 rounded-xl border border-ink-800/15 bg-cream-50 px-5 py-3 text-sm font-semibold hover:border-blush-400 hover:text-blush-600 transition dark:border-white/15 dark:bg-white/5 dark:hover:text-blush-200">
+              <i data-lucide="book-open-text" class="h-4 w-4"></i> View Research
+            </a>
+          </div>
+
+          <div class="mt-8 flex items-center gap-2">
+            <span class="mr-1 font-mono text-[11px] uppercase tracking-[.18em] text-ink-400">Connect</span>
+            <!-- EDIT: LinkedIn profile URL -->
+            <a href="https://www.linkedin.com/in/sofianurahda" target="_blank" rel="noopener" class="grid h-10 w-10 place-items-center rounded-xl border border-ink-800/10 bg-cream-50 text-ink-500 hover:-translate-y-0.5 hover:border-blush-300 hover:text-blush-600 transition dark:border-white/10 dark:bg-white/5 dark:text-ink-300 dark:hover:text-blush-200" aria-label="LinkedIn">
+              <i data-lucide="linkedin" class="h-[18px] w-[18px]"></i>
+            </a>
+            <a href="mailto:sofianurahda@gmail.com" class="grid h-10 w-10 place-items-center rounded-xl border border-ink-800/10 bg-cream-50 text-ink-500 hover:-translate-y-0.5 hover:border-blush-300 hover:text-blush-600 transition dark:border-white/10 dark:bg-white/5 dark:text-ink-300 dark:hover:text-blush-200" aria-label="Email">
+              <i data-lucide="mail" class="h-[18px] w-[18px]"></i>
+            </a>
+            <a href="mailto:sofianurahda@gmail.com" class="ml-1 hidden sm:inline font-mono text-xs text-ink-400 hover:text-blush-600 dark:hover:text-blush-200">sofianurahda@gmail.com</a>
+          </div>
+        </div>
+
+        <!-- Hero visual: portrait + stats -->
+        <div class="reveal relative mx-auto w-full max-w-sm lg:max-w-none">
+          <div class="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/70 shadow-lift dark:border-white/10">
+            <!-- ASSET: profile photo → assets/profile.jpg (portrait, ~1000×1250). Placeholder shows until the file exists. -->
+            <img src="assets/profile.jpg" alt="Portrait of Sofia Nur Ahda" class="h-full w-full object-cover"
+                 onerror="this.remove(); document.getElementById('profile-ph').classList.remove('hidden')" />
+            <div id="profile-ph" class="ph hidden absolute inset-0 grid place-items-center">
+              <div class="text-center">
+                <span class="font-serif text-[7rem] leading-none text-blush-500/80 dark:text-blush-300/70">SN</span>
+                <p class="mt-2 font-mono text-[11px] uppercase tracking-[.2em] text-ink-400">assets/profile.jpg</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute -left-4 top-8 sm:-left-10 rounded-2xl border border-white/70 bg-cream-50/90 px-4 py-3 shadow-lift backdrop-blur dark:border-white/10 dark:bg-ink-800/90">
+            <p class="font-mono text-[10px] uppercase tracking-[.18em] text-ink-400">GPA</p>
+            <p class="font-serif text-3xl leading-none">3.73<span class="text-base text-ink-400">/4.00</span></p>
+          </div>
+          <div class="absolute -right-3 bottom-24 sm:-right-8 rounded-2xl border border-white/70 bg-cream-50/90 px-4 py-3 shadow-lift backdrop-blur dark:border-white/10 dark:bg-ink-800/90">
+            <div class="flex items-center gap-2.5">
+              <span class="grid h-9 w-9 place-items-center rounded-xl bg-blush-100 text-blush-600 dark:bg-blush-500/20 dark:text-blush-200"><i data-lucide="award" class="h-[18px] w-[18px]"></i></span>
+              <div>
+                <p class="text-sm font-semibold leading-tight">Best Abstract Award</p>
+                <p class="text-xs text-ink-400">ICETSD 2026</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -bottom-5 left-6 right-6 grid grid-cols-3 divide-x divide-ink-800/10 rounded-2xl border border-white/70 bg-cream-50/95 py-3 text-center shadow-lift backdrop-blur dark:divide-white/10 dark:border-white/10 dark:bg-ink-800/95">
+            <div><p class="font-serif text-2xl leading-none">4</p><p class="mt-1 text-[11px] text-ink-400">Internships</p></div>
+            <div><p class="font-serif text-2xl leading-none">3</p><p class="mt-1 text-[11px] text-ink-400">Publications</p></div>
+            <div><p class="font-serif text-2xl leading-none">2</p><p class="mt-1 text-[11px] text-ink-400">Exchanges</p></div>
+          </div>
         </div>
       </div>
-      <div class="hero-art">
-        <div class="arch"><img id="photo" alt="" /></div>
-        <div class="float f1">📊 <b>Python · SQL · Power BI</b></div>
-        <div class="float f2">✿ <span data-fill="location"></span></div>
-        <svg class="spark" viewBox="0 0 24 24"><path d="M12 0l2.5 9.5L24 12l-9.5 2.5L12 24l-2.5-9.5L0 12l9.5-2.5z"/></svg>
-      </div>
-    </section>
 
-    <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
-
-    <!-- ABOUT -->
-    <section id="about" class="wrap">
-      <h2 class="title"><em>About</em> me</h2>
-      <div class="about">
-        <div class="about-text" id="aboutText"></div>
-        <div class="about-side">
-          <div class="stats" id="stats"></div>
-          <ul class="facts" id="facts"></ul>
+      <!-- Organisation marquee -->
+      <div class="relative mt-24 border-y border-ink-800/10 bg-cream-50/60 py-4 dark:border-white/10 dark:bg-white/[.02]" aria-label="Organisations I have worked and studied with">
+        <div class="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+          <div class="marquee flex w-max gap-12 whitespace-nowrap font-serif text-xl italic text-ink-400 dark:text-ink-300">
+            <span>BPS-Statistics Indonesia</span><span class="text-blush-300">✦</span><span>PT PLN (Persero)</span><span class="text-blush-300">✦</span><span>Bank Indonesia</span><span class="text-blush-300">✦</span><span>HAFECS · Yayasan Hasnur Centre</span><span class="text-blush-300">✦</span><span>INTI International University</span><span class="text-blush-300">✦</span><span>Universitas Airlangga</span><span class="text-blush-300">✦</span><span>UNISKA MAB</span><span class="text-blush-300">✦</span>
+            <span aria-hidden="true">BPS-Statistics Indonesia</span><span aria-hidden="true" class="text-blush-300">✦</span><span aria-hidden="true">PT PLN (Persero)</span><span aria-hidden="true" class="text-blush-300">✦</span><span aria-hidden="true">Bank Indonesia</span><span aria-hidden="true" class="text-blush-300">✦</span><span aria-hidden="true">HAFECS · Yayasan Hasnur Centre</span><span aria-hidden="true" class="text-blush-300">✦</span><span aria-hidden="true">INTI International University</span><span aria-hidden="true" class="text-blush-300">✦</span><span aria-hidden="true">Universitas Airlangga</span><span aria-hidden="true" class="text-blush-300">✦</span><span aria-hidden="true">UNISKA MAB</span><span aria-hidden="true" class="text-blush-300">✦</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- JOURNEY -->
-    <section id="journey" class="wrap">
-      <h2 class="title">My <em>journey</em></h2>
-      <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="work">Work</button>
-        <button class="tab" data-tab="edu">Education</button>
-        <button class="tab" data-tab="awards">Research & Awards</button>
+    <!-- =========================================================
+         2. ABOUT & EDUCATION
+    ========================================================== -->
+    <section id="about" class="scroll-mt-24 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal flex items-baseline gap-4">
+          <span class="font-mono text-xs text-blush-500">01</span>
+          <h2 class="font-serif text-4xl sm:text-5xl">About <em class="italic text-blush-500 dark:text-blush-300">me</em></h2>
+        </div>
+
+        <div class="mt-10 grid gap-12 lg:grid-cols-[1.1fr_1fr]">
+          <div class="reveal space-y-5 text-[17px] leading-relaxed text-ink-500 dark:text-ink-300">
+            <p class="text-xl leading-relaxed text-ink-800 dark:text-cream-100">
+              I'm an <strong class="font-semibold">Information Systems fresh graduate</strong> (GPA 3.73/4.00) with hands-on experience processing, validating and visualising data, and designing data-driven systems, in a <strong class="font-semibold">government agency, state-owned enterprises and a research institute</strong>.
+            </p>
+            <p>
+              My work spans official statistics, regional inflation monitoring, customer and electricity data, and education programme evaluation. It covers the whole path from raw input and cleaning through quality control to publication-ready tables, dashboards and reports.
+            </p>
+            <p>
+              Alongside industry work, I research machine learning, deep learning and explainable AI. My papers have been accepted in a Sinta 2 national journal and presented at two international conferences. Two academic exchanges, at Universitas Airlangga and INTI International University in Malaysia, sharpened my grounding in AI, big data and analytics, and in working with international teams.
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 pt-4 sm:grid-cols-4">
+              <div class="rounded-2xl border border-ink-800/10 bg-cream-50 p-4 dark:border-white/10 dark:bg-white/5"><p class="font-serif text-3xl text-ink-800 dark:text-cream-100">188</p><p class="mt-1 text-xs leading-snug">Survey respondents quality-checked at BI</p></div>
+              <div class="rounded-2xl border border-ink-800/10 bg-cream-50 p-4 dark:border-white/10 dark:bg-white/5"><p class="font-serif text-3xl text-ink-800 dark:text-cream-100">20+</p><p class="mt-1 text-xs leading-snug">Reports &amp; infographics at HAFECS</p></div>
+              <div class="rounded-2xl border border-ink-800/10 bg-cream-50 p-4 dark:border-white/10 dark:bg-white/5"><p class="font-serif text-3xl text-ink-800 dark:text-cream-100">2</p><p class="mt-1 text-xs leading-snug">Official BPS publications, 2026</p></div>
+              <div class="rounded-2xl border border-ink-800/10 bg-cream-50 p-4 dark:border-white/10 dark:bg-white/5"><p class="font-serif text-3xl text-ink-800 dark:text-cream-100">1</p><p class="mt-1 text-xs leading-snug">Data governance system built (PANTAU)</p></div>
+            </div>
+          </div>
+
+          <!-- Education timeline -->
+          <div class="reveal">
+            <h3 class="flex items-center gap-2 font-mono text-xs uppercase tracking-[.18em] text-ink-400"><i data-lucide="graduation-cap" class="h-4 w-4 text-blush-500"></i> Education &amp; Academic Exchanges</h3>
+            <ol class="relative mt-6 space-y-5 border-l border-blush-200 pl-7 dark:border-blush-500/30">
+              <li class="relative">
+                <span class="absolute -left-[35px] top-5 grid h-4 w-4 place-items-center rounded-full bg-blush-500 ring-4 ring-cream-100 dark:ring-ink-900"></span>
+                <article class="rounded-2xl border border-ink-800/10 bg-cream-50 p-5 shadow-soft dark:border-white/10 dark:bg-white/5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="rounded-full bg-blush-100 px-2.5 py-0.5 text-[11px] font-semibold text-blush-700 dark:bg-blush-500/20 dark:text-blush-200">Bachelor's Degree</span>
+                    <span class="font-mono text-xs text-ink-400">2022 – 2026</span>
+                  </div>
+                  <h4 class="mt-3 text-lg font-semibold leading-snug text-ink-800 dark:text-cream-100">Bachelor of Information Systems</h4>
+                  <p class="text-sm text-ink-500 dark:text-ink-300">Universitas Islam Kalimantan Muhammad Arsyad Al Banjari (UNISKA MAB)</p>
+                  <p class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-blush-600 dark:text-blush-300"><i data-lucide="star" class="h-4 w-4"></i> GPA 3.73 / 4.00</p>
+                </article>
+              </li>
+              <li class="relative">
+                <span class="absolute -left-[35px] top-5 grid h-4 w-4 place-items-center rounded-full border-2 border-blush-400 bg-cream-100 dark:bg-ink-900"></span>
+                <article class="rounded-2xl border border-ink-800/10 bg-cream-50 p-5 shadow-soft dark:border-white/10 dark:bg-white/5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-cream-200 px-2.5 py-0.5 text-[11px] font-semibold text-ink-700 dark:bg-white/10 dark:text-cream-200"><i data-lucide="plane" class="h-3 w-3"></i> International Exchange</span>
+                    <span class="font-mono text-xs text-ink-400">Jan – May 2025</span>
+                  </div>
+                  <h4 class="mt-3 text-lg font-semibold leading-snug text-ink-800 dark:text-cream-100">Academic Exchange · Computer Science</h4>
+                  <p class="text-sm text-ink-500 dark:text-ink-300">INTI International University, Malaysia</p>
+                  <div class="mt-3 flex flex-wrap gap-1.5">
+                    <span class="rounded-md border border-ink-800/10 px-2 py-0.5 text-xs dark:border-white/10">Machine Learning</span><span class="rounded-md border border-ink-800/10 px-2 py-0.5 text-xs dark:border-white/10">Big Data Analytics</span><span class="rounded-md border border-ink-800/10 px-2 py-0.5 text-xs dark:border-white/10">Software Testing</span><span class="rounded-md border border-ink-800/10 px-2 py-0.5 text-xs dark:border-white/10">UX Design</span><span class="rounded-md border border-ink-800/10 px-2 py-0.5 text-xs dark:border-white/10">Social Media Analytics</span>
+                  </div>
+                </article>
+              </li>
+              <li class="relative">
+                <span class="absolute -left-[35px] top-5 grid h-4 w-4 place-items-center rounded-full border-2 border-blush-400 bg-cream-100 dark:bg-ink-900"></span>
+                <article class="rounded-2xl border border-ink-800/10 bg-cream-50 p-5 shadow-soft dark:border-white/10 dark:bg-white/5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-cream-200 px-2.5 py-0.5 text-[11px] font-semibold text-ink-700 dark:bg-white/10 dark:text-cream-200"><i data-lucide="repeat" class="h-3 w-3"></i> National Exchange</span>
+                    <span class="font-mono text-xs text-ink-400">Feb – Jun 2024</span>
+                  </div>
+                  <h4 class="mt-3 text-lg font-semibold leading-snug text-ink-800 dark:text-cream-100">Academic Exchange · Information Systems</h4>
+                  <p class="text-sm text-ink-500 dark:text-ink-300">Universitas Airlangga (UNAIR), Surabaya</p>
+                  <div class="mt-3 flex flex-wrap gap-1.5">
+                    <span class="rounded-md border border-ink-800/10 px-2 py-0.5 text-xs dark:border-white/10">Artificial Intelligence</span><span class="rounded-md border border-ink-800/10 px-2 py-0.5 text-xs dark:border-white/10">Enterprise Systems</span><span class="rounded-md border border-ink-800/10 px-2 py-0.5 text-xs dark:border-white/10">Systems Analysis &amp; Design</span><span class="rounded-md border border-ink-800/10 px-2 py-0.5 text-xs dark:border-white/10">Mobile Programming</span>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </div>
+        </div>
       </div>
-      <div class="panel active" id="work"></div>
-      <div class="panel" id="edu"></div>
-      <div class="panel" id="awards"></div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="wrap">
-      <h2 class="title">Selected <em>projects</em></h2>
-      <div class="filters" id="filters"></div>
-      <div class="projects" id="projectGrid"></div>
+    <!-- =========================================================
+         3. PROFESSIONAL EXPERIENCE
+         Cards + modals are generated from the EXPERIENCES array in the
+         <script> at the bottom of this file — edit text/photos there.
+    ========================================================== -->
+    <section id="experience" class="scroll-mt-24 border-t border-ink-800/10 bg-cream-50/70 py-20 sm:py-28 dark:border-white/10 dark:bg-white/[.02]">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-xs text-blush-500">02</span>
+              <h2 class="font-serif text-4xl sm:text-5xl">Professional <em class="italic text-blush-500 dark:text-blush-300">experience</em></h2>
+            </div>
+            <p class="mt-3 max-w-xl text-ink-500 dark:text-ink-300">Four internships across official statistics, energy, central banking and education research. Open any card to see the reports and deliverables.</p>
+          </div>
+        </div>
+
+        <div id="experience-grid" class="mt-12 grid gap-5 md:grid-cols-2"></div>
+      </div>
     </section>
 
-    <!-- GALLERY -->
-    <section id="gallery" class="wrap">
-      <h2 class="title">Reports & <em>media</em></h2>
-      <p class="sub">A peek at the reports, surveys and publications I've worked on. Tap to enlarge.</p>
-      <div class="gallery" id="galleryGrid"></div>
+    <!-- =========================================================
+         4. RESEARCH & PUBLICATIONS
+         Generated from the RESEARCH array in the <script> below.
+    ========================================================== -->
+    <section id="research" class="scroll-mt-24 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal">
+          <div class="flex items-baseline gap-4">
+            <span class="font-mono text-xs text-blush-500">03</span>
+            <h2 class="font-serif text-4xl sm:text-5xl">Featured research &amp; <em class="italic text-blush-500 dark:text-blush-300">publications</em></h2>
+          </div>
+          <p class="mt-3 max-w-2xl text-ink-500 dark:text-ink-300">Student researcher at UNISKA MAB (2024–2026). I built clustering, CNN and ensemble models with explainable-AI methods, from data collection through to the final manuscript.</p>
+        </div>
+
+        <div id="research-grid" class="mt-12 grid gap-5 lg:grid-cols-3"></div>
+      </div>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="wrap">
-      <h2 class="title">Skills & <em>tools</em></h2>
-      <div class="skills" id="skillList"></div>
+    <!-- =========================================================
+         5. PROJECTS & ACHIEVEMENTS
+         Generated from the PROJECTS array in the <script> below.
+    ========================================================== -->
+    <section id="projects" class="scroll-mt-24 border-t border-ink-800/10 bg-cream-50/70 py-20 sm:py-28 dark:border-white/10 dark:bg-white/[.02]">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-xs text-blush-500">04</span>
+              <h2 class="font-serif text-4xl sm:text-5xl">Projects &amp; <em class="italic text-blush-500 dark:text-blush-300">achievements</em></h2>
+            </div>
+            <p class="mt-3 max-w-xl text-ink-500 dark:text-ink-300">Selected systems, data and machine-learning work.</p>
+          </div>
+          <div id="project-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+            <button class="filter-btn rounded-full border border-ink-800/15 px-4 py-1.5 text-sm font-medium transition hover:border-blush-400 dark:border-white/15" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn rounded-full border border-ink-800/15 px-4 py-1.5 text-sm font-medium transition hover:border-blush-400 dark:border-white/15" data-filter="systems" aria-pressed="false">Systems</button>
+            <button class="filter-btn rounded-full border border-ink-800/15 px-4 py-1.5 text-sm font-medium transition hover:border-blush-400 dark:border-white/15" data-filter="data" aria-pressed="false">Data &amp; ML</button>
+            <button class="filter-btn rounded-full border border-ink-800/15 px-4 py-1.5 text-sm font-medium transition hover:border-blush-400 dark:border-white/15" data-filter="collab" aria-pressed="false">Collaboration</button>
+            <button class="filter-btn rounded-full border border-ink-800/15 px-4 py-1.5 text-sm font-medium transition hover:border-blush-400 dark:border-white/15" data-filter="design" aria-pressed="false">Design</button>
+          </div>
+        </div>
+
+        <div id="project-grid" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+        <!-- Achievements -->
+        <div class="reveal mt-16">
+          <h3 class="flex items-center gap-2 font-mono text-xs uppercase tracking-[.18em] text-ink-400"><i data-lucide="trophy" class="h-4 w-4 text-blush-500"></i> Achievements &amp; Awards</h3>
+          <div class="mt-5 grid gap-4 md:grid-cols-3">
+            <div class="flex gap-4 rounded-2xl border border-ink-800/10 bg-cream-100 p-5 dark:border-white/10 dark:bg-ink-800/60">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blush-500 text-white"><i data-lucide="award" class="h-5 w-5"></i></span>
+              <div><p class="font-semibold leading-snug">Best Abstract Award</p><p class="mt-1 text-sm text-ink-500 dark:text-ink-300">ICETSD 2026 · UNISKA MAB in collaboration with INTI International University</p></div>
+            </div>
+            <div class="flex gap-4 rounded-2xl border border-ink-800/10 bg-cream-100 p-5 dark:border-white/10 dark:bg-ink-800/60">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ink-800 text-cream-100 dark:bg-blush-200 dark:text-ink-900"><i data-lucide="rocket" class="h-5 w-5"></i></span>
+              <div><p class="font-semibold leading-snug">P2MW National Funding &amp; National Finalist</p><p class="mt-1 text-sm text-ink-500 dark:text-ink-300">Student Entrepreneurship Development Program · 2025 &amp; 2026</p></div>
+            </div>
+            <div class="flex gap-4 rounded-2xl border border-ink-800/10 bg-cream-100 p-5 dark:border-white/10 dark:bg-ink-800/60">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cream-300 text-ink-800 dark:bg-white/10 dark:text-cream-100"><i data-lucide="file-check-2" class="h-5 w-5"></i></span>
+              <div><p class="font-semibold leading-snug">Accepted in JNTETI (Sinta 2)</p><p class="mt-1 text-sm text-ink-500 dark:text-ink-300">Plus two papers presented at international conferences (ICODSS &amp; ICETSD 2026)</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="wrap">
-      <div class="contact-card">
-        <h2 data-fill="contactTitle"></h2>
-        <p data-fill="contactText"></p>
-        <button class="email-btn" id="emailBtn"></button>
-        <div class="socials" id="socials"></div>
+    <!-- =========================================================
+         6. SKILLS & TOOLS
+    ========================================================== -->
+    <section id="skills" class="scroll-mt-24 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal flex items-baseline gap-4">
+          <span class="font-mono text-xs text-blush-500">05</span>
+          <h2 class="font-serif text-4xl sm:text-5xl">Skills &amp; <em class="italic text-blush-500 dark:text-blush-300">tools</em></h2>
+        </div>
+
+        <div class="mt-12 grid gap-5 lg:grid-cols-3">
+          <!-- Data & Analytics -->
+          <div class="reveal rounded-3xl border border-ink-800/10 bg-cream-50 p-7 shadow-soft dark:border-white/10 dark:bg-white/5">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-blush-100 text-blush-600 dark:bg-blush-500/20 dark:text-blush-200"><i data-lucide="bar-chart-3" class="h-6 w-6"></i></span>
+            <h3 class="mt-5 text-xl font-semibold">Data &amp; Analytics</h3>
+            <p class="mt-1 text-sm text-ink-500 dark:text-ink-300">From raw input to validated, publishable numbers.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="skill">Python</span><span class="skill">SQL</span><span class="skill">MySQL</span><span class="skill">Microsoft Excel</span><span class="skill">Power BI</span><span class="skill">SPSS</span><span class="skill">Data Cleaning &amp; Validation</span><span class="skill">Statistical Analysis</span>
+            </div>
+          </div>
+          <!-- AI & Research -->
+          <div class="reveal rounded-3xl border border-ink-800/10 bg-ink-800 p-7 text-cream-100 shadow-lift dark:border-white/10 dark:bg-blush-900/40">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-blush-500 text-white"><i data-lucide="brain-circuit" class="h-6 w-6"></i></span>
+            <h3 class="mt-5 text-xl font-semibold">AI &amp; Research</h3>
+            <p class="mt-1 text-sm text-cream-300/80">Models that are accurate and explainable.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="skill-dark">Machine Learning</span><span class="skill-dark">Deep Learning (CNN)</span><span class="skill-dark">Explainable AI (XAI)</span><span class="skill-dark">Computer Vision</span><span class="skill-dark">Predictive Modelling</span>
+            </div>
+          </div>
+          <!-- Web & Data Governance -->
+          <div class="reveal rounded-3xl border border-ink-800/10 bg-cream-50 p-7 shadow-soft dark:border-white/10 dark:bg-white/5">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-cream-200 text-ink-800 dark:bg-white/10 dark:text-cream-100"><i data-lucide="database" class="h-6 w-6"></i></span>
+            <h3 class="mt-5 text-xl font-semibold">Web &amp; Data Governance</h3>
+            <p class="mt-1 text-sm text-ink-500 dark:text-ink-300">Systems that keep data consistent and auditable.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="skill">Laravel</span><span class="skill">Database Design</span><span class="skill">Systems Analysis</span><span class="skill">Data Governance</span><span class="skill">Git</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal mt-5 grid gap-5 md:grid-cols-3">
+          <div class="rounded-2xl border border-dashed border-ink-800/15 p-5 dark:border-white/15">
+            <p class="font-mono text-[11px] uppercase tracking-[.18em] text-ink-400">Workspace</p>
+            <p class="mt-2 text-sm">Jupyter Notebook · Google Colab · VS Code · Figma · Lucidchart · Canva · Microsoft Office</p>
+          </div>
+          <div class="rounded-2xl border border-dashed border-ink-800/15 p-5 dark:border-white/15">
+            <p class="font-mono text-[11px] uppercase tracking-[.18em] text-ink-400">Working style</p>
+            <p class="mt-2 text-sm">Report writing · Attention to detail · Time management · Teamwork · Stakeholder communication</p>
+          </div>
+          <div class="rounded-2xl border border-dashed border-ink-800/15 p-5 dark:border-white/15">
+            <p class="font-mono text-[11px] uppercase tracking-[.18em] text-ink-400">Languages</p>
+            <p class="mt-2 text-sm">Indonesian (native) · English (professional working proficiency)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. CONTACT (Netlify Forms)
+    ========================================================== -->
+    <section id="contact" class="scroll-mt-24 pb-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal overflow-hidden rounded-[2rem] border border-ink-800/10 bg-ink-800 text-cream-100 shadow-lift dark:border-white/10 dark:bg-[#1F171D]">
+          <div class="grid lg:grid-cols-[1fr_1.15fr]">
+            <div class="relative p-8 sm:p-12">
+              <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-blush-500/30 blur-3xl"></div>
+              <span class="font-mono text-xs text-blush-300">06 · Contact</span>
+              <h2 class="mt-3 font-serif text-4xl leading-tight sm:text-5xl">Let's work with <em class="italic text-blush-300">data</em> together.</h2>
+              <p class="mt-4 max-w-sm text-cream-300/80">Open to data analyst, research assistant and AI/data roles. Send a message and I'll reply within two working days.</p>
+
+              <ul class="relative mt-10 space-y-3">
+                <li>
+                  <a href="mailto:sofianurahda@gmail.com" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 hover:border-blush-300/60 hover:bg-white/10 transition">
+                    <span class="grid h-10 w-10 place-items-center rounded-xl bg-blush-500 text-white"><i data-lucide="mail" class="h-[18px] w-[18px]"></i></span>
+                    <span><span class="block text-xs text-cream-300/70">Email</span><span class="font-medium">sofianurahda@gmail.com</span></span>
+                    <i data-lucide="arrow-up-right" class="ml-auto h-4 w-4 opacity-50 group-hover:opacity-100"></i>
+                  </a>
+                </li>
+                <li>
+                  <!-- EDIT: LinkedIn profile URL -->
+                  <a href="https://www.linkedin.com/in/sofianurahda" target="_blank" rel="noopener" class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 hover:border-blush-300/60 hover:bg-white/10 transition">
+                    <span class="grid h-10 w-10 place-items-center rounded-xl bg-white/10"><i data-lucide="linkedin" class="h-[18px] w-[18px]"></i></span>
+                    <span><span class="block text-xs text-cream-300/70">LinkedIn</span><span class="font-medium">linkedin.com/in/sofianurahda</span></span>
+                    <i data-lucide="arrow-up-right" class="ml-auto h-4 w-4 opacity-50 group-hover:opacity-100"></i>
+                  </a>
+                </li>
+                <li class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <span class="grid h-10 w-10 place-items-center rounded-xl bg-white/10"><i data-lucide="map-pin" class="h-[18px] w-[18px]"></i></span>
+                  <span><span class="block text-xs text-cream-300/70">Based in</span><span class="font-medium">Banjarmasin, South Kalimantan, Indonesia</span></span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-cream-50 p-8 text-ink-800 sm:p-12 dark:bg-ink-800 dark:text-cream-100">
+              <!-- Netlify form: detected automatically at deploy time -->
+              <form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="space-y-5">
+                <input type="hidden" name="form-name" value="contact" />
+                <p class="hidden"><label>Don't fill this out if you're human: <input name="bot-field" /></label></p>
+
+                <div class="grid gap-5 sm:grid-cols-2">
+                  <label class="block">
+                    <span class="text-sm font-medium">Full name</span>
+                    <input required name="name" type="text" autocomplete="name" class="field" placeholder="Your name" />
+                  </label>
+                  <label class="block">
+                    <span class="text-sm font-medium">Email</span>
+                    <input required name="email" type="email" autocomplete="email" class="field" placeholder="you@company.com" />
+                  </label>
+                </div>
+                <label class="block">
+                  <span class="text-sm font-medium">Organisation <span class="text-ink-400">(optional)</span></span>
+                  <input name="organisation" type="text" autocomplete="organization" class="field" placeholder="Company or institution" />
+                </label>
+                <label class="block">
+                  <span class="text-sm font-medium">Topic</span>
+                  <select name="topic" class="field">
+                    <option>Job opportunity</option>
+                    <option>Research collaboration</option>
+                    <option>Data project</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label class="block">
+                  <span class="text-sm font-medium">Message</span>
+                  <textarea required name="message" rows="5" class="field resize-y" placeholder="Tell me a little about what you have in mind…"></textarea>
+                </label>
+
+                <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blush-500 px-5 py-3.5 font-semibold text-white shadow-lift hover:bg-blush-600 disabled:opacity-60 transition">
+                  <i data-lucide="send" class="h-4 w-4"></i> <span>Send message</span>
+                </button>
+                <p id="form-status" class="hidden rounded-xl px-4 py-3 text-sm" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>Made with ♡ by <span data-fill="name"></span> · <span id="year"></span></footer>
+  <footer class="border-t border-ink-800/10 py-8 dark:border-white/10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-sm text-ink-400 sm:flex-row sm:px-6">
+      <p>© <span id="year"></span> Sofia Nur Ahda · Banjarmasin, Indonesia</p>
+      <a href="#home" class="inline-flex items-center gap-1.5 hover:text-blush-600 dark:hover:text-blush-200">Back to top <i data-lucide="arrow-up" class="h-4 w-4"></i></a>
+    </div>
+  </footer>
 
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button aria-label="Close">✕</button>
-    <img alt="" /><p></p>
+  <!-- =========================================================
+       MODAL: Experience reports & deliverables
+  ========================================================== -->
+  <div id="exp-modal" class="modal fixed inset-0 z-[60] flex items-end justify-center p-0 sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="exp-modal-title" aria-hidden="true">
+    <div class="modal-backdrop absolute inset-0 bg-ink-900/60 backdrop-blur-sm" data-close></div>
+    <div class="modal-panel relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl bg-cream-50 shadow-2xl sm:rounded-3xl dark:bg-ink-800">
+      <div class="flex items-start gap-4 border-b border-ink-800/10 p-5 sm:p-7 dark:border-white/10">
+        <div id="exp-modal-logo" class="shrink-0"></div>
+        <div class="min-w-0 flex-1">
+          <p id="exp-modal-period" class="font-mono text-xs text-blush-500"></p>
+          <h3 id="exp-modal-title" class="mt-1 font-serif text-2xl leading-tight sm:text-3xl"></h3>
+          <p id="exp-modal-role" class="mt-1 text-sm font-medium text-ink-500 dark:text-ink-300"></p>
+        </div>
+        <button class="grid h-10 w-10 shrink-0 place-items-center rounded-xl hover:bg-blush-100 dark:hover:bg-white/10" data-close aria-label="Close dialog"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <div id="exp-modal-body" class="modal-scroll overflow-y-auto p-5 sm:p-7"></div>
+    </div>
   </div>
 
-  <script src="content.js"></script>
-  <script src="app.js"></script>
+  <!-- =========================================================
+       MODAL: PDF article reader
+  ========================================================== -->
+  <div id="pdf-modal" class="modal fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title" aria-hidden="true">
+    <div class="modal-backdrop absolute inset-0 bg-ink-900/70 backdrop-blur-sm" data-close></div>
+    <div class="modal-panel relative flex h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-cream-50 shadow-2xl dark:bg-ink-800">
+      <div class="flex items-center gap-3 border-b border-ink-800/10 px-5 py-4 dark:border-white/10">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blush-100 text-blush-600 dark:bg-blush-500/20 dark:text-blush-200"><i data-lucide="file-text" class="h-5 w-5"></i></span>
+        <div class="min-w-0 flex-1">
+          <p id="pdf-modal-venue" class="truncate font-mono text-[11px] text-blush-500"></p>
+          <h3 id="pdf-modal-title" class="truncate font-semibold"></h3>
+        </div>
+        <a id="pdf-modal-newtab" href="#" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-ink-800/15 px-3 py-2 text-sm font-medium hover:border-blush-400 dark:border-white/15"><i data-lucide="external-link" class="h-4 w-4"></i> Open in new tab</a>
+        <button class="grid h-10 w-10 shrink-0 place-items-center rounded-xl hover:bg-blush-100 dark:hover:bg-white/10" data-close aria-label="Close reader"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <div class="relative flex-1 bg-cream-200 dark:bg-ink-900">
+        <iframe id="pdf-frame" title="Article PDF" class="absolute inset-0 h-full w-full" src="about:blank"></iframe>
+        <!-- Shown when the PDF file has not been uploaded yet -->
+        <div id="pdf-placeholder" class="ph absolute inset-0 hidden place-items-center p-6">
+          <div class="max-w-md rounded-3xl border border-white/70 bg-cream-50/90 p-8 text-center shadow-lift backdrop-blur dark:border-white/10 dark:bg-ink-800/90">
+            <span class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-blush-100 text-blush-600 dark:bg-blush-500/20 dark:text-blush-200"><i data-lucide="file-clock" class="h-7 w-7"></i></span>
+            <p class="mt-5 font-serif text-2xl">Full text coming soon</p>
+            <p class="mt-2 text-sm text-ink-500 dark:text-ink-300">The reader is ready to embed this article. Once the PDF is uploaded it opens here, right in the page, with no download needed.</p>
+            <p class="mt-4 inline-block rounded-lg bg-cream-200 px-3 py-1.5 font-mono text-xs text-ink-500 dark:bg-white/10 dark:text-ink-300" id="pdf-placeholder-path"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style type="text/tailwindcss">
+    @layer components {
+      .skill { @apply inline-flex items-center rounded-lg border border-ink-800/10 bg-cream-100 px-3 py-1.5 text-sm font-medium text-ink-700 transition hover:-translate-y-0.5 hover:border-blush-300 hover:bg-blush-50 dark:border-white/10 dark:bg-white/5 dark:text-cream-200 dark:hover:bg-blush-500/10; }
+      .skill-dark { @apply inline-flex items-center rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-sm font-medium text-cream-100 transition hover:-translate-y-0.5 hover:border-blush-300 hover:bg-blush-500/20; }
+      .field { @apply mt-1.5 block w-full rounded-xl border border-ink-800/15 bg-white px-4 py-3 text-[15px] text-ink-800 placeholder:text-ink-300 outline-none transition focus:border-blush-400 focus:ring-4 focus:ring-blush-200/60 dark:border-white/15 dark:bg-ink-900 dark:text-cream-100 dark:focus:ring-blush-500/20; }
+      .tag { @apply inline-flex items-center gap-1 rounded-md bg-cream-200/80 px-2 py-0.5 text-xs font-medium text-ink-700 dark:bg-white/10 dark:text-cream-200; }
+    }
+  </style>
+
+  <script>
+  /* ==========================================================================
+     CONTENT DATA — edit text, logos, photos and PDFs here.
+     --------------------------------------------------------------------------
+     FOLDER LAYOUT expected next to index.html:
+       assets/
+         profile.jpg                 ← your portrait
+         logos/   bps.png  pln.png  bi.png  hafecs.png
+         reports/ bps-1.jpg … (gallery photos listed in each experience below)
+         papers/  paper1.pdf  paper2.pdf  paper3.pdf
+     Every image falls back to a styled placeholder (or the logo to a monogram)
+     until the real file exists, so the site never shows a broken image.
+     ========================================================================== */
+
+  /* ---------- LOGOS ----------
+     Order tried: 1) your local file (assets/logos/…)  2) remote fallback (Wikimedia
+     Commons, where a public logo file exists)  3) a clean monogram badge.
+     To use only your own file, delete the `remote` value.                        */
+  const LOGOS = {
+    bps:    { local: 'assets/logos/bps.png',    remote: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lambang_Badan_Pusat_Statistik_(BPS)_Indonesia.svg?width=200', mono: 'BPS', tone: 'bg-[#E6F0F8] text-[#0B5394]' },
+    pln:    { local: 'assets/logos/pln.png',    remote: 'https://commons.wikimedia.org/wiki/Special:FilePath/Logo_PLN.svg?width=200', mono: 'PLN', tone: 'bg-[#E3F4F7] text-[#0E7C8C]' },
+    bi:     { local: 'assets/logos/bi.png',     remote: '', mono: 'BI', tone: 'bg-[#EAF0FA] text-[#1F3F7A]' },
+    hafecs: { local: 'assets/logos/hafecs.png', remote: '', mono: 'HF', tone: 'bg-blush-100 text-blush-700' },
+  };
+
+  /* ---------- EXPERIENCES (cards + modal content) ----------
+     gallery: each item = { src: path to your photo/scan, caption, icon (Lucide name) }
+     Put the real image at `src`; the caption stays as written.                    */
+  const EXPERIENCES = [
+    {
+      id: 'bps',
+      org: 'BPS-Statistics Indonesia',
+      unit: 'Banjarmasin Municipality',
+      role: 'Professional Intern, Data Processing',
+      period: '2026 – Present',
+      current: true,
+      sector: 'Government · Official Statistics',
+      summary: 'Preparing official 2026 regional publications: survey tabulation, data validation and analytical narratives.',
+      highlights: [
+        'Manage the preparation of official 2026 publications, Statistik Daerah Kota Banjarmasin and Indikator Kesejahteraan Kota Banjarmasin.',
+        'Process, tabulate and validate survey and administrative data, then prepare tables, charts and analytical narratives for publication.',
+        'Coordinate with subject-matter teams to keep figures consistent across chapters and deliver publications on schedule.',
+      ],
+      impact: [
+        { value: '2', label: 'Official publications (2026)' },
+        { value: '100%', label: 'Tables cross-checked before release' },
+        { value: 'City-wide', label: 'Welfare & regional indicators' },
+      ],
+      tags: ['Survey tabulation', 'Data validation', 'Official statistics', 'Excel'],
+      gallery: [
+        { src: 'assets/reports/bps-1.jpg', caption: 'Publication cover — Statistik Daerah Kota Banjarmasin 2026', icon: 'book-open' },
+        { src: 'assets/reports/bps-2.jpg', caption: 'Publication cover — Indikator Kesejahteraan Kota Banjarmasin 2026', icon: 'book-marked' },
+        { src: 'assets/reports/bps-3.jpg', caption: 'Sample statistical table prepared for publication', icon: 'table-2' },
+        { src: 'assets/reports/bps-4.jpg', caption: 'Data validation & tabulation worksheet', icon: 'sheet' },
+      ],
+    },
+    {
+      id: 'pln',
+      org: 'PT PLN (Persero)',
+      unit: 'Banjarmasin Customer Service Unit (ULP)',
+      role: 'Customer Data Analyst Intern',
+      period: 'Jul – Aug 2026',
+      sector: 'State-Owned Enterprise · Energy',
+      summary: 'Customer arrears and Electricity Information System (EIS) data for the Banjarmasin area, from raw input to final output.',
+      highlights: [
+        'Collected and processed customer arrears and Electricity Information System (EIS) data for the Banjarmasin area to support operational analysis and reporting.',
+        'Handled the full flow from raw data input and cleaning to final outputs used for ULP operational needs.',
+        'Performed daily data cleaning, coordinate and kWh adjustments, validation and documentation to keep records accurate and consistent.',
+      ],
+      impact: [
+        { value: 'Daily', label: 'Cleaning & validation cycle' },
+        { value: 'EIS', label: 'Coordinates & kWh corrected' },
+        { value: 'ULP', label: 'Operational reports supported' },
+      ],
+      tags: ['Data cleaning', 'Customer arrears', 'Geo-coordinates', 'Documentation'],
+      gallery: [
+        { src: 'assets/reports/pln-1.jpg', caption: 'Customer arrears recap report (anonymised)', icon: 'receipt' },
+        { src: 'assets/reports/pln-2.jpg', caption: 'EIS data documentation — coordinate & kWh adjustments', icon: 'map-pinned' },
+        { src: 'assets/reports/pln-3.jpg', caption: 'Daily data-cleaning log', icon: 'list-checks' },
+      ],
+    },
+    {
+      id: 'bi',
+      org: 'Bank Indonesia',
+      unit: 'South Kalimantan Representative Office',
+      role: 'Data & Statistics Intern',
+      period: 'May – Jun 2026',
+      sector: 'Central Bank · Economic Statistics',
+      summary: 'Strategic food-price validation for regional inflation analysis, survey QC, and the PANTAU data governance prototype.',
+      highlights: [
+        'Validated and managed strategic food-price data across daily, weekly and monthly cycles to support regional inflation analysis.',
+        'Performed quality control and back-checking for 100 Consumer Survey and 88 Retail Sales Survey respondents.',
+        'Built PANTAU, a Laravel/MySQL prototype for centralised economic data governance with role-based access control, dashboards, Excel import and audit logging.',
+      ],
+      impact: [
+        { value: '188', label: 'Survey respondents back-checked' },
+        { value: '3', label: 'Price-monitoring cycles (D/W/M)' },
+        { value: 'PANTAU', label: 'Governance prototype delivered' },
+      ],
+      tags: ['Inflation monitoring', 'Survey QC', 'Laravel', 'MySQL', 'RBAC'],
+      gallery: [
+        { src: 'assets/reports/bi-1.jpg', caption: 'Strategic food-price validation sheet (daily / weekly / monthly)', icon: 'line-chart' },
+        { src: 'assets/reports/bi-2.jpg', caption: 'Consumer Survey & Retail Sales Survey QC documentation', icon: 'clipboard-check' },
+        { src: 'assets/reports/bi-3.jpg', caption: 'PANTAU — main dashboard', icon: 'layout-dashboard' },
+        { src: 'assets/reports/bi-4.jpg', caption: 'PANTAU — role-based access & audit log', icon: 'shield-check' },
+      ],
+    },
+    {
+      id: 'hafecs',
+      org: 'HAFECS',
+      unit: 'Yayasan Hasnur Centre',
+      role: 'Junior Researcher Intern',
+      period: 'Jul – Dec 2025',
+      sector: 'Research Institute · Education',
+      summary: 'Programme evaluation and survey analysis feeding the HAFECS Strategic Plan, plus 20+ stakeholder outputs.',
+      highlights: [
+        'Conducted programme evaluation and data analysis using survey, research-project and programme-activity data.',
+        'Contributed evidence-based analysis and strategic copywriting to the HAFECS Strategic Plan.',
+        'Produced 20+ research and dissemination outputs, including evaluation reports, data visualisations and infographics for stakeholders.',
+      ],
+      impact: [
+        { value: '20+', label: 'Reports & dissemination outputs' },
+        { value: '1', label: 'Strategic Plan contribution' },
+        { value: '6 mo', label: 'Research internship' },
+      ],
+      tags: ['Programme evaluation', 'Survey analysis', 'Infographics', 'Python'],
+      gallery: [
+        { src: 'assets/reports/hafecs-1.jpg', caption: 'HAFECS Strategic Plan — cover & key pages', icon: 'target' },
+        { src: 'assets/reports/hafecs-2.jpg', caption: 'Programme evaluation report', icon: 'file-bar-chart' },
+        { src: 'assets/reports/hafecs-3.jpg', caption: 'Infographic for stakeholder dissemination', icon: 'image' },
+        { src: 'assets/reports/hafecs-4.jpg', caption: 'Training-outcome summary post', icon: 'megaphone' },
+      ],
+    },
+  ];
+
+  /* ---------- RESEARCH ----------
+     EDIT: replace each `title` (and `abstract`) with your real paper's text.
+     PDF: put the file at the `pdf` path; until it exists the reader shows a
+     friendly "coming soon" panel instead of an error.                          */
+  const RESEARCH = [
+    {
+      field: 'Computer Vision / Deep Learning',
+      icon: 'scan-eye',
+      title: 'A Lightweight Convolutional Neural Network for Image-Based Classification with Grad-CAM Visual Explanations', // EDIT: real title
+      abstract: 'Designs and evaluates a compact CNN architecture against transfer-learning baselines, and uses Grad-CAM heatmaps to show which image regions drive each prediction.', // EDIT
+      venue: 'JNTETI — Jurnal Nasional Teknik Elektro dan Teknologi Informasi',
+      status: 'Accepted',
+      badge: 'Sinta 2',
+      year: '2026',
+      pdf: 'assets/papers/paper1.pdf',
+      featured: false,
+    },
+    {
+      field: 'Machine Learning & Explainable AI (XAI)',
+      icon: 'sparkles',
+      title: 'Interpretable Machine Learning for Risk Pattern Discovery: Combining Clustering with SHAP-Based Explanations', // EDIT: real title
+      abstract: 'Applies unsupervised and supervised models to identify distinct risk regimes, then explains the drivers of each group with SHAP values to support transparent decisions.', // EDIT
+      venue: 'ICODSS 2026 — International Conference',
+      status: 'Presented',
+      badge: 'International',
+      year: '2026',
+      pdf: 'assets/papers/paper2.pdf',
+      featured: false,
+    },
+    {
+      field: 'Predictive Modelling / Ensemble Learning',
+      icon: 'git-merge',
+      title: 'Stacked Ensemble Learning for Predictive Modelling: Comparing Boosting, Bagging and Meta-Learners on Real-World Data', // EDIT: real title
+      abstract: 'Benchmarks Random Forest, XGBoost and logistic-regression base learners and combines them in a stacked ensemble that improves predictive accuracy and stability.', // EDIT
+      venue: 'ICETSD 2026 — International Conference',
+      status: 'Presented',
+      badge: 'Best Abstract Award',
+      year: '2026',
+      pdf: 'assets/papers/paper3.pdf',
+      featured: true,
+    },
+  ];
+
+  /* ---------- PROJECTS ----------
+     category: systems | data | collab | design   (matches the filter buttons)   */
+  const PROJECTS = [
+    { category: 'systems', icon: 'layout-dashboard', label: 'Bank Indonesia', title: 'PANTAU — Economic Data Governance System', text: 'Centralised governance platform for regional economic data, with role-based access control, dashboards, Excel import and audit logging.', tags: ['Laravel', 'MySQL', 'RBAC', 'Dashboard'], highlight: true },
+    { category: 'collab', icon: 'globe-2', label: 'UNISKA MAB × INTI Malaysia', title: 'International Collaboration Project', text: 'Worked in an international student team on market research for technology solutions across IoT, data analytics, web and mobile applications (Sep–Oct 2025).', tags: ['Market research', 'IoT', 'Data analytics'] },
+    { category: 'collab', icon: 'rocket', label: 'Kemendikbudristek · P2MW', title: 'P2MW National Finalist Project', text: 'Student entrepreneurship venture that received national funding and reached the national finals of the Student Entrepreneurship Development Program in 2025 and 2026.', tags: ['Entrepreneurship', 'National funding', 'Finalist'] },
+    { category: 'data', icon: 'heart-pulse', label: 'Machine Learning', title: 'Stroke Risk Prediction', text: 'Compared five classifiers; Logistic Regression, Random Forest and XGBoost each neared 95% accuracy, and XGBoost was chosen for its consistent performance.', tags: ['Python', 'XGBoost', 'Classification'] },
+    { category: 'data', icon: 'flame', label: 'Machine Learning', title: 'Wildfire Risk Clustering', text: 'Tested K-Means for k = 2–7 and selected four clusters (Silhouette 0.858), revealing a critical zone with consistently high vulnerability, hazard and risk.', tags: ['K-Means', 'Silhouette', 'Risk mapping'] },
+    { category: 'data', icon: 'users', label: 'Artificial Intelligence', title: 'Study Group Formation with Greedy Selection', text: 'Python system that forms balanced study groups from academic performance and blacklist preferences, automating fair and comfortable allocation.', tags: ['Python', 'Pandas', 'Optimisation'] },
+    { category: 'systems', icon: 'network', label: 'System Analysis', title: 'Integrated F&B Franchise Information System', text: 'Designed a system for real-time coordination between franchise outlets and headquarters: transaction visibility, inventory reporting and branch monitoring.', tags: ['Figma', 'Lucidchart', 'Process design'] },
+    { category: 'design', icon: 'smartphone', label: 'UI/UX', title: 'Sports Venue & Event Mobile App', text: 'User-centred app combining venue booking, event registration and sports-equipment shopping in one consistent, easy-to-navigate flow.', tags: ['Figma', 'User flows', 'Prototyping'] },
+  ];
+  </script>
+
+  <script>
+  /* ==========================================================================
+     APP LOGIC (no need to edit below unless you want to change behaviour)
+     ========================================================================== */
+  (function () {
+    const $ = (s, el = document) => el.querySelector(s);
+    const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    /* ---------- Theme ---------- */
+    const root = document.documentElement;
+    const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+    if (store.get('theme') === 'dark') root.classList.add('dark');
+    $('#theme-toggle').addEventListener('click', () => {
+      root.classList.toggle('dark');
+      store.set('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    /* ---------- Logo helper: local → remote → monogram ---------- */
+    function logoHTML(id, size = 'h-14 w-14') {
+      const l = LOGOS[id];
+      const mono = `<span class="logo-mono ${l.local || l.remote ? 'hidden' : 'grid'} ${size} place-items-center rounded-2xl font-bold tracking-tight ${l.tone}">${esc(l.mono)}</span>`;
+      if (!l.local && !l.remote) return mono.replace('hidden', 'grid');
+      return `<span class="inline-block">
+        <span class="logo-img ${size} grid place-items-center overflow-hidden rounded-2xl border border-ink-800/10 bg-white p-1.5 dark:border-white/10">
+          <img src="${esc(l.local || l.remote)}" data-remote="${esc(l.local ? l.remote : '')}" alt="${esc(l.mono)} logo" class="h-full w-full object-contain" loading="lazy" onerror="window.__logoFail(this)">
+        </span>${mono}</span>`;
+    }
+    window.__logoFail = function (img) {
+      const next = img.dataset.remote;
+      if (next) { img.dataset.remote = ''; img.src = next; return; }
+      const wrap = img.closest('.logo-img');
+      wrap.classList.add('hidden'); wrap.classList.remove('grid');
+      const mono = wrap.nextElementSibling; mono.classList.remove('hidden'); mono.classList.add('grid');
+    };
+
+    /* ---------- Gallery figure with graceful placeholder ---------- */
+    function figureHTML(g, idx) {
+      return `<figure class="group overflow-hidden rounded-2xl border border-ink-800/10 bg-cream-100 dark:border-white/10 dark:bg-ink-900">
+        <div class="relative aspect-[4/3] overflow-hidden">
+          <a href="${esc(g.src)}" target="_blank" rel="noopener" class="gallery-link block h-full w-full" aria-label="Open image: ${esc(g.caption)}">
+            <img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                 onerror="const a=this.parentElement; a.classList.add('hidden'); a.nextElementSibling.classList.remove('hidden'); a.nextElementSibling.classList.add('grid');">
+          </a>
+          <div class="ph hidden absolute inset-0 place-items-center">
+            <div class="text-center px-4">
+              <span class="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-cream-50/90 text-blush-500 shadow-soft dark:bg-ink-800/90 dark:text-blush-300"><i data-lucide="${esc(g.icon || 'image')}" class="h-6 w-6"></i></span>
+              <p class="mt-3 font-mono text-[10px] uppercase tracking-[.16em] text-ink-400">Preview ${idx + 1}</p>
+              <p class="mt-1 font-mono text-[10px] text-ink-400/80 break-all">${esc(g.src)}</p>
+            </div>
+          </div>
+        </div>
+        <figcaption class="flex items-start gap-2 px-4 py-3 text-sm text-ink-700 dark:text-cream-200"><i data-lucide="${esc(g.icon || 'image')}" class="mt-0.5 h-4 w-4 shrink-0 text-blush-500"></i>${esc(g.caption)}</figcaption>
+      </figure>`;
+    }
+
+    /* ---------- Render: Experience cards ---------- */
+    $('#experience-grid').innerHTML = EXPERIENCES.map((e, i) => `
+      <article class="reveal group relative flex flex-col rounded-3xl border border-ink-800/10 bg-cream-100 p-6 shadow-soft transition duration-300 hover:-translate-y-1 hover:border-blush-300 hover:shadow-lift sm:p-7 dark:border-white/10 dark:bg-ink-800/60 dark:hover:border-blush-500/50 cursor-pointer" data-exp="${i}" tabindex="0" role="button" aria-label="View reports and deliverables for ${esc(e.org)}">
+        <div class="flex items-start justify-between gap-4">
+          ${logoHTML(e.id)}
+          <div class="flex flex-col items-end gap-1.5 text-right">
+            <span class="font-mono text-xs text-ink-400">${esc(e.period)}</span>
+            ${e.current ? '<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Current</span>' : ''}
+          </div>
+        </div>
+        <p class="mt-5 font-mono text-[11px] uppercase tracking-[.16em] text-blush-500">${esc(e.sector)}</p>
+        <h3 class="mt-1.5 text-xl font-semibold leading-snug text-ink-800 dark:text-cream-100">${esc(e.org)}</h3>
+        <p class="text-sm text-ink-400">${esc(e.unit)}</p>
+        <p class="mt-3 font-medium text-ink-700 dark:text-cream-200">${esc(e.role)}</p>
+        <p class="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-300">${esc(e.summary)}</p>
+        <div class="mt-4 flex flex-wrap gap-1.5">${e.tags.slice(0, 4).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        <div class="mt-auto pt-6">
+          <span class="inline-flex items-center gap-2 rounded-xl bg-ink-800 px-4 py-2.5 text-sm font-semibold text-cream-100 transition group-hover:bg-blush-500 dark:bg-white/10 dark:group-hover:bg-blush-500">
+            <i data-lucide="folder-open" class="h-4 w-4"></i> View Reports &amp; Deliverables <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+          </span>
+        </div>
+      </article>`).join('');
+
+    /* ---------- Render: Research cards ---------- */
+    $('#research-grid').innerHTML = RESEARCH.map((r, i) => `
+      <article class="reveal relative flex flex-col overflow-hidden rounded-3xl border ${r.featured ? 'border-blush-300 dark:border-blush-500/50' : 'border-ink-800/10 dark:border-white/10'} bg-cream-50 p-7 shadow-soft transition hover:-translate-y-1 hover:shadow-lift dark:bg-white/5">
+        ${r.featured ? '<div aria-hidden="true" class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-blush-200/70 blur-2xl dark:bg-blush-500/20"></div>' : ''}
+        <div class="relative flex items-center justify-between gap-3">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-blush-100 px-3 py-1 text-xs font-semibold text-blush-700 dark:bg-blush-500/20 dark:text-blush-200"><i data-lucide="${esc(r.icon)}" class="h-3.5 w-3.5"></i>${esc(r.field)}</span>
+          <span class="font-mono text-xs text-ink-400">${esc(r.year)}</span>
+        </div>
+        <h3 class="relative mt-5 font-serif text-[1.55rem] leading-[1.15] text-ink-800 dark:text-cream-100">${esc(r.title)}</h3>
+        <p class="relative mt-3 text-sm leading-relaxed text-ink-500 dark:text-ink-300">${esc(r.abstract)}</p>
+        <div class="relative mt-auto pt-6">
+          <div class="rounded-2xl border border-ink-800/10 bg-cream-100 p-4 dark:border-white/10 dark:bg-ink-900/50">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1 text-xs font-semibold ${r.status === 'Accepted' ? 'text-emerald-700 dark:text-emerald-300' : 'text-blush-600 dark:text-blush-300'}"><i data-lucide="${r.status === 'Accepted' ? 'badge-check' : 'presentation'}" class="h-3.5 w-3.5"></i>${esc(r.status)}</span>
+              <span class="rounded-md ${r.featured ? 'bg-blush-500 text-white' : 'bg-ink-800 text-cream-100 dark:bg-white/10'} px-2 py-0.5 text-[11px] font-semibold">${r.featured ? '🏆 ' : ''}${esc(r.badge)}</span>
+            </div>
+            <p class="mt-2 text-sm font-medium leading-snug text-ink-700 dark:text-cream-200">${esc(r.venue)}</p>
+          </div>
+          <button type="button" data-pdf="${i}" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-ink-800/15 px-4 py-3 text-sm font-semibold transition hover:border-blush-500 hover:bg-blush-500 hover:text-white dark:border-white/15">
+            <i data-lucide="book-open" class="h-4 w-4"></i> View Article
+          </button>
+        </div>
+      </article>`).join('');
+
+    /* ---------- Render: Projects + filter ---------- */
+    const catLabel = { systems: 'Systems', data: 'Data & ML', collab: 'Collaboration', design: 'Design' };
+    $('#project-grid').innerHTML = PROJECTS.map(p => `
+      <article class="project reveal flex flex-col rounded-3xl border ${p.highlight ? 'border-blush-300 dark:border-blush-500/40' : 'border-ink-800/10 dark:border-white/10'} bg-cream-100 p-6 transition hover:-translate-y-1 hover:shadow-lift dark:bg-ink-800/60" data-category="${esc(p.category)}">
+        <div class="flex items-center justify-between">
+          <span class="grid h-11 w-11 place-items-center rounded-xl ${p.highlight ? 'bg-blush-500 text-white' : 'bg-cream-50 text-blush-600 border border-ink-800/10 dark:bg-white/5 dark:text-blush-200 dark:border-white/10'}"><i data-lucide="${esc(p.icon)}" class="h-5 w-5"></i></span>
+          <span class="font-mono text-[10px] uppercase tracking-[.16em] text-ink-400">${esc(catLabel[p.category])}</span>
+        </div>
+        <p class="mt-5 text-xs font-semibold text-blush-600 dark:text-blush-300">${esc(p.label)}</p>
+        <h3 class="mt-1 text-lg font-semibold leading-snug text-ink-800 dark:text-cream-100">${esc(p.title)}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-500 dark:text-ink-300">${esc(p.text)}</p>
+        <div class="mt-auto flex flex-wrap gap-1.5 pt-5">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      </article>`).join('');
+
+    $$('#project-filters .filter-btn').forEach(btn => btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      $$('#project-filters .filter-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      $$('#project-grid .project').forEach(card => {
+        const show = f === 'all' || card.dataset.category === f;
+        card.classList.toggle('hidden', !show);
+        if (show) card.classList.add('in');
+      });
+    }));
+
+    /* ---------- Modal plumbing (focus, Esc, scroll lock) ---------- */
+    let lastFocus = null;
+    function openModal(m) {
+      lastFocus = document.activeElement;
+      m.classList.add('open'); m.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => { const b = m.querySelector('[data-close].grid, button[data-close]'); b && b.focus(); }, 50);
+    }
+    function closeModal(m) {
+      m.classList.remove('open'); m.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (m.id === 'pdf-modal') setTimeout(() => { $('#pdf-frame').src = 'about:blank'; }, 250);
+      lastFocus && lastFocus.focus();
+    }
+    $$('.modal').forEach(m => {
+      m.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeModal(m); });
+      m.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const f = $$('a[href], button, iframe, [tabindex]:not([tabindex="-1"])', m).filter(el => el.offsetParent !== null);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      });
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $$('.modal.open').forEach(closeModal); });
+
+    /* ---------- Experience modal ---------- */
+    function openExperience(i) {
+      const e = EXPERIENCES[i];
+      $('#exp-modal-logo').innerHTML = logoHTML(e.id, 'h-16 w-16');
+      $('#exp-modal-period').textContent = `${e.period} · ${e.sector}`;
+      $('#exp-modal-title').textContent = e.org;
+      $('#exp-modal-role').textContent = `${e.role} — ${e.unit}`;
+      $('#exp-modal-body').innerHTML = `
+        <div class="grid gap-3 sm:grid-cols-3">
+          ${e.impact.map(k => `<div class="rounded-2xl bg-cream-100 p-4 dark:bg-ink-900/60"><p class="font-serif text-3xl leading-none text-blush-600 dark:text-blush-300">${esc(k.value)}</p><p class="mt-1.5 text-xs text-ink-500 dark:text-ink-300">${esc(k.label)}</p></div>`).join('')}
+        </div>
+        <h4 class="mt-8 flex items-center gap-2 font-mono text-xs uppercase tracking-[.18em] text-ink-400"><i data-lucide="list-checks" class="h-4 w-4 text-blush-500"></i> Responsibilities &amp; impact</h4>
+        <ul class="mt-4 space-y-3">
+          ${e.highlights.map(h => `<li class="flex gap-3 text-[15px] leading-relaxed text-ink-700 dark:text-cream-200"><i data-lucide="check-circle-2" class="mt-1 h-4 w-4 shrink-0 text-blush-500"></i><span>${esc(h)}</span></li>`).join('')}
+        </ul>
+        <div class="mt-5 flex flex-wrap gap-1.5">${e.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+        <h4 class="mt-9 flex items-center gap-2 font-mono text-xs uppercase tracking-[.18em] text-ink-400"><i data-lucide="images" class="h-4 w-4 text-blush-500"></i> Reports &amp; deliverables gallery</h4>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">${e.gallery.map(figureHTML).join('')}</div>
+        <p class="mt-5 flex items-start gap-2 rounded-xl bg-cream-100 px-4 py-3 text-xs text-ink-500 dark:bg-ink-900/60 dark:text-ink-300"><i data-lucide="lock" class="mt-0.5 h-3.5 w-3.5 shrink-0"></i>Previews are shown for portfolio purposes; confidential figures and personal data are redacted.</p>`;
+      lucide.createIcons();
+      $('#exp-modal-body').scrollTop = 0;
+      openModal($('#exp-modal'));
+    }
+    $$('[data-exp]').forEach(card => {
+      card.addEventListener('click', () => openExperience(+card.dataset.exp));
+      card.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openExperience(+card.dataset.exp); } });
+    });
+
+    /* ---------- PDF modal ---------- */
+    async function openPdf(i) {
+      const r = RESEARCH[i];
+      $('#pdf-modal-title').textContent = r.title;
+      $('#pdf-modal-venue').textContent = `${r.status} · ${r.venue}`;
+      $('#pdf-modal-newtab').href = r.pdf;
+      $('#pdf-placeholder-path').textContent = r.pdf;
+      const frame = $('#pdf-frame'), ph = $('#pdf-placeholder');
+      let exists = true;
+      try {
+        const res = await fetch(r.pdf, { method: 'HEAD', cache: 'no-store' });
+        const type = res.headers.get('content-type') || '';
+        exists = res.ok && !type.includes('text/html'); // Netlify serves HTML for missing files
+      } catch (e) { exists = location.protocol === 'file:'; }
+      if (exists) {
+        ph.classList.add('hidden'); ph.classList.remove('grid');
+        frame.classList.remove('hidden');
+        frame.src = r.pdf + '#view=FitH&toolbar=1';
+        $('#pdf-modal-newtab').style.display = '';
+      } else {
+        $('#pdf-modal-newtab').style.display = 'none';
+        frame.classList.add('hidden'); frame.src = 'about:blank';
+        ph.classList.remove('hidden'); ph.classList.add('grid');
+      }
+      openModal($('#pdf-modal'));
+    }
+    $$('[data-pdf]').forEach(b => b.addEventListener('click', () => openPdf(+b.dataset.pdf)));
+
+    /* ---------- Mobile menu ---------- */
+    const menuBtn = $('#menu-toggle'), menu = $('#mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    $$('.mobile-link').forEach(a => a.addEventListener('click', () => { menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false'); }));
+
+    /* ---------- Active nav link on scroll ---------- */
+    const links = $$('.nav-link');
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + en.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['about', 'experience', 'research', 'projects', 'skills', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
+
+    /* ---------- Reveal on scroll ---------- */
+    const rev = new IntersectionObserver((entries) => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rev.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    $$('.reveal').forEach(el => rev.observe(el));
+
+    /* ---------- Netlify form (AJAX submit with graceful fallback) ---------- */
+    const form = $('#contact-form'), status = $('#form-status');
+    form.addEventListener('submit', async (e) => {
+      if (location.protocol === 'file:') return; // let the browser handle it locally
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.querySelector('span').textContent = 'Sending…';
+      try {
+        const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        status.className = 'rounded-xl px-4 py-3 text-sm bg-emerald-50 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200';
+        status.textContent = 'Thank you! Your message has been sent. I will get back to you soon.';
+      } catch (err) {
+        status.className = 'rounded-xl px-4 py-3 text-sm bg-blush-50 text-blush-700 dark:bg-blush-500/10 dark:text-blush-200';
+        status.innerHTML = 'Sorry, the message could not be sent. Please email me directly at <a class="underline" href="mailto:sofianurahda@gmail.com">sofianurahda@gmail.com</a>.';
+      } finally {
+        btn.disabled = false; btn.querySelector('span').textContent = 'Send message';
+      }
+    });
+
+    /* ---------- Nav shadow on scroll + footer year ---------- */
+    $('#year').textContent = new Date().getFullYear();
+
+    lucide.createIcons();
+  })();
+  </script>
 </body>
 </html>
